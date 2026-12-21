@@ -79,13 +79,32 @@ body{background:#071641 linear-gradient(180deg,#102c9b 0,#0b2078 38%,#071641 100
 .lead h1 em{color:var(--gold);font-style:normal}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#071641;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.35)}.bar .btn{display:flex;width:100%;max-width:640px;margin:0 auto;min-height:62px;font-size:19px}
 .price{color:var(--gold)}.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:clamp(15px,4.4vw,19px);letter-spacing:.04em;padding:12px 20px;border-radius:999px;box-shadow:0 8px 22px rgba(232,193,93,.25)}a.btn{text-decoration:none}</style>
-<!-- Zuptos Pixel -->
-<script src="https://gateway.zuptos.com.br/v1/px.js?c=9634070c-f751-4802-a582-c6b726d7071a" async defer></script>
-<!-- End Zuptos Pixel -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1198736952845234');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="w top"><b>DESCOMPLICA <em>CELULAR</em></b><a class="btn mini" data-buy href="#">Quero aprender</a></div>
 <main class="w">
+<section class="vsl" style="padding:24px 0 0"><div class="vid" style="margin:0 auto;width:100%;max-width:360px;aspect-ratio:9/16"><video controls playsinline preload="metadata" src="video.mp4#t=0.1" style="width:100%;height:100%;object-fit:contain"></video></div></section>
+<section class="lead"><div class="lab"><i></i><span>CURSO PRÁTICO</span></div>
+<h1>Cansado de pedir ajuda<br><em>para usar o celular?</em></h1>
+<p>Você também pode aprender. Tenha mais liberdade para usar o seu celular e fazer as coisas por conta própria, sem pedir ajuda a todo momento.</p>
+</section>
 <section class="cw"><div class="cover" role="img" aria-label="Capa do curso Descomplica Celular">
 <svg class="rings" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e8c15d" stroke-opacity=".45" stroke-width="1.4"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="37"/></g><rect x="90" y="82" width="20" height="36" rx="4" fill="#e8c15d"/></svg>
 <div class="logo">DC</div><div class="kick">CURSO PRÁTICO</div>
@@ -96,19 +115,10 @@ body{background:#071641 linear-gradient(180deg,#102c9b 0,#0b2078 38%,#071641 100
 <div class="strip">AULAS CURTAS • NO SEU RITMO • 7 DIAS DE GARANTIA</div>
 <div class="cf"><b>DESCOMPLICA CELULAR</b><i>Curso em vídeo, passo a passo</i></div>
 </div></section>
-<section class="lead"><div class="lab"><i></i><span>CURSO PRÁTICO</span></div>
-<h1>Cansado de pedir ajuda<br><em>para usar o celular?</em></h1>
-<p>Você também pode aprender. Tenha mais liberdade para usar o seu celular e fazer as coisas por conta própria, sem pedir ajuda a todo momento.</p>
-</section>
 
 <section id="provas">
 <h2>Quem já está aprendendo</h2>
 <div class="proofs"><figure style="margin:0"><img src="depoimento1.jpeg" alt="Depoimento de aluno"></figure><figure style="margin:0"><img src="depoimento2.jpeg" alt="Depoimento de aluno"></figure><figure style="margin:0"><img src="depoimento3.jpeg" alt="Depoimento de aluno"></figure></div>
-</section>
-
-<section id="receber">
-<h2>O que você vai receber</h2>
-<div class="vid" style="margin:0 auto 32px;width:100%;max-width:360px;aspect-ratio:9/16"><iframe src="https://www.youtube.com/embed/om7KNzU0JM0?rel=0&amp;playsinline=1" title="Vídeo de apresentação do Descomplica Celular" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe></div>
 </section>
 
 <section id="planos">
@@ -140,7 +150,7 @@ body{background:#071641 linear-gradient(180deg,#102c9b 0,#0b2078 38%,#071641 100
 <div class="bar"><a class="btn" data-buy href="#">QUERO APRENDER</a></div>
 <script>
 const BUY_URL="https://app.zuptos.com.br/checkout/1be7a79b5f93bb4d",PRICE="";
-document.querySelectorAll("[data-buy]").forEach(a=>{a.href=BUY_URL;a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("[data-buy]").forEach(a=>{a.href=BUY_URL;a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>{try{fbq("track","InitiateCheckout",{value:30,currency:"BRL",content_name:"Descomplica Celular"})}catch(e){}})});
 if(PRICE){const p=document.getElementById("price");p.textContent=PRICE;p.hidden=false}
 window.addEventListener("load",()=>{document.querySelectorAll("#provas img").forEach(i=>{if(!i.naturalWidth)i.closest("figure").remove()});if(!document.querySelector("#provas figure"))document.getElementById("provas").hidden=true});
 </script>
