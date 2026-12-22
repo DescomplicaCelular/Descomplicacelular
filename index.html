@@ -150,7 +150,10 @@ src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
 <div class="bar"><a class="btn" data-buy href="#">QUERO APRENDER</a></div>
 <script>
 const BUY_URL="https://app.zuptos.com.br/checkout/1be7a79b5f93bb4d",PRICE="";
-document.querySelectorAll("[data-buy]").forEach(a=>{a.href=BUY_URL;a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>{try{fbq("track","InitiateCheckout",{value:30,currency:"BRL",content_name:"Descomplica Celular"})}catch(e){}})});
+// Leva as UTMs do endereço da página para o checkout
+const destino=new URL(BUY_URL);
+new URLSearchParams(location.search).forEach((valor,nome)=>destino.searchParams.set(nome,valor));
+document.querySelectorAll("[data-buy]").forEach(a=>{a.href=destino.toString();a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>{try{fbq("track","InitiateCheckout",{value:30,currency:"BRL",content_name:"Descomplica Celular"})}catch(e){}})});
 if(PRICE){const p=document.getElementById("price");p.textContent=PRICE;p.hidden=false}
 window.addEventListener("load",()=>{document.querySelectorAll("#provas img").forEach(i=>{if(!i.naturalWidth)i.closest("figure").remove()});if(!document.querySelector("#provas figure"))document.getElementById("provas").hidden=true});
 </script>
