@@ -83,6 +83,17 @@ body{background:#071641 linear-gradient(180deg,#102c9b 0,#0b2078 38%,#071641 100
 @media(min-width:760px){.aulas ol{grid-template-columns:1fr 1fr;column-gap:40px}}
 .prazo{display:block;margin:14px 0 0;color:var(--gold);font-weight:800;font-size:19px}
 .btn.wa{background:transparent;color:var(--ink);border:2px solid var(--gold)}.btn.wa:hover{background:var(--tint)}
+.topo{padding:22px 0 0;text-align:center}.topo h1{font-size:clamp(27px,7.4vw,44px);margin:0 0 8px}.topo h1 em{color:var(--gold);font-style:normal;display:block}.topo p{font-size:18px;line-height:1.4;margin:0 0 16px}
+.vsl{margin:0 auto;width:min(100%,340px);aspect-ratio:9/16}
+.capa{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 80% 8%,#2a4fd6 0,#102c9b 35%,#071a5c 75%);color:#fff;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:26px;padding:34px 20px}
+.capa-t{font-size:28px;line-height:1.2;font-weight:800}.capa em{color:var(--gold);font-style:normal;display:block}.capa-s{font-size:19px;font-weight:700;line-height:1.4}
+.play{width:92px;height:92px;border-radius:50%;background:linear-gradient(#efcd72,#d6ad4a);display:grid;place-items:center}.play::after{content:"";margin-left:8px;border-left:32px solid var(--navy);border-top:20px solid transparent;border-bottom:20px solid transparent}
+.capa:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.aulas ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}.aulas li{position:relative;padding-left:34px;line-height:1.4}.aulas li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.aulas li span,.passos li span{display:block;color:var(--muted);font-size:18px}
+.quem{padding:28px 24px}.quem h2{margin-bottom:14px}.quem p b{color:var(--ink)}
+.passos{padding:28px 24px}.passos ol{margin:0;padding-left:30px;display:grid;gap:18px}.passos li{line-height:1.4}.passos li::marker{color:var(--gold);font-weight:800}
+@media(min-width:760px){.aulas ul{grid-template-columns:1fr 1fr;column-gap:40px}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -105,11 +116,13 @@ src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
 <body>
 <div class="w top"><b>DESCOMPLICA <em>CELULAR</em></b><a class="btn mini" data-buy href="#">Quero aprender</a></div>
 <main class="w">
-<section class="vsl" style="padding:24px 0 0"><div class="vid" style="margin:0 auto;width:100%;max-width:360px;aspect-ratio:9/16"><video controls playsinline preload="metadata" src="video.mp4#t=0.1" style="width:100%;height:100%;object-fit:contain"></video></div></section>
-<section class="lead"><div class="lab"><i></i><span>CURSO PRÁTICO</span></div>
-<h1>Cansado de pedir ajuda<br><em>para usar o celular?</em></h1>
-<p>Você também pode aprender. Tenha mais liberdade para usar o seu celular e fazer as coisas por conta própria, sem pedir ajuda a todo momento.</p>
+<section class="topo">
+<h1>Cansado de pedir ajuda <em>para usar o celular?</em></h1>
+<p>Curso em vídeo, passo a passo, para você aprender no seu ritmo.</p>
+<div class="vid vsl"><video id="vsl" controls playsinline preload="metadata" src="video.mp4"></video>
+<button class="capa" id="capa" type="button"><span class="capa-t">Você já teve medo de <em>apertar o botão errado?</em></span><span class="play" aria-hidden="true"></span><span class="capa-s">Toque para assistir<br>1 minuto</span></button></div>
 </section>
+
 <section class="cw"><div class="cover" role="img" aria-label="Capa do curso Descomplica Celular">
 <svg class="rings" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e8c15d" stroke-opacity=".45" stroke-width="1.4"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="37"/></g><rect x="90" y="82" width="20" height="36" rx="4" fill="#e8c15d"/></svg>
 <div class="logo">DC</div><div class="kick">CURSO PRÁTICO</div>
@@ -123,19 +136,27 @@ src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
 
 <section id="aulas">
 <h2>O que você vai aprender nas 10 aulas</h2>
-<div class="card aulas"><ol>
-<li>Aumentar as letras do celular</li>
-<li>Mudar o toque do celular</li>
-<li>Copiar, colar e recortar</li>
-<li>Luz de fundo</li>
-<li>Recado na tela de bloqueio</li>
-<li>Temas do WhatsApp</li>
-<li>Descobrir senhas salvas</li>
-<li>Recuperar fotos da lixeira</li>
-<li>Ocultar aplicativos</li>
-<li>Fazer figurinha para o WhatsApp</li>
-</ol></div>
-<p style="margin-top:18px">Aulas para celular Android.</p>
+<div class="card aulas"><ul>
+<li><b>Aumentar as letras do celular</b><span>para ler sem forçar a vista</span></li>
+<li><b>Recuperar fotos da lixeira</b><span>quando apagar uma foto sem querer</span></li>
+<li><b>Descobrir senhas salvas</b><span>quando esquecer alguma</span></li>
+<li><b>Fazer figurinha para o WhatsApp</b><span>com as fotos da família</span></li>
+<li><b>Copiar, colar e recortar</b><span>para não digitar tudo de novo</span></li>
+<li><b>Ocultar aplicativos</b><span>para ter mais privacidade</span></li>
+<li><b>Recado na tela de bloqueio</b><span>como um telefone de contato, se perder o celular</span></li>
+<li><b>Mudar o toque do celular</b><span>para colocar a música que você gosta</span></li>
+<li><b>Temas do WhatsApp</b><span>para deixar as conversas do seu jeito</span></li>
+<li><b>Luz de fundo</b></li>
+</ul></div>
+<p style="margin-top:18px">Aulas para celular Android, como Samsung, Motorola e Xiaomi.</p>
+</section>
+
+<section id="quem">
+<div class="card quem">
+<h2>Quem vai te ensinar</h2>
+<p>Oi! Me chamo <b>Gisely</b>, tenho 18 anos e fiz curso técnico em informática.</p>
+<p style="margin:0">Criei o Descomplica Celular para ensinar com calma, uma coisa de cada vez, mostrando a tela do celular.</p>
+</div>
 </section>
 
 <section id="provas">
@@ -150,11 +171,27 @@ src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
 <h2 style="margin-bottom:8px">Descomplica Celular</h2>
 <p style="margin:0">Acesso completo, no seu ritmo</p>
 <div class="price" id="price">R$ 30,00</div>
-<p class="sub" style="margin:0 0 14px">Pagamento único<span class="prazo">Promoção de fim de ano: só R$ 30 até 31/12</span></p>
+<p class="sub" style="margin:0 0 14px">Pagamento único<span class="prazo" id="promo">Promoção de começo de ano: só R$ 30</span></p>
 <div class="tag">ACESSO LIBERADO NO WHATSAPP</div>
 <ul><li>As 10 aulas curtas, em vídeo</li><li>Para celular Android</li><li>Assista no celular, computador ou TV</li><li>Quantas vezes quiser, sem pressa</li></ul>
 <a class="btn" data-buy href="#">QUERO APRENDER POR R$ 30</a>
 </div>
+</section>
+
+<section id="como">
+<h2>Como comprar</h2>
+<div class="card passos"><ol>
+<li><b>Toque em QUERO APRENDER</b><span>Preencha seu nome, e-mail, CPF e celular.</span></li>
+<li><b>Escolha como pagar</b><span>Pix, cartão ou boleto. No boleto, a confirmação demora mais.</span></li>
+<li><b>Receba o acesso no seu WhatsApp</b><span>Depois que o pagamento for confirmado, é só começar a assistir.</span></li>
+</ol></div>
+</section>
+
+
+<section id="duvida" class="mid">
+<h2>Ficou com dúvida ou precisa de ajuda para comprar?</h2>
+<p>Me chame no WhatsApp que eu te ajudo.</p>
+<a class="btn wa" href="https://wa.me/5588996982463?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20comprar%20o%20Descomplica%20Celular." target="_blank" rel="noopener">Falar no WhatsApp</a>
 </section>
 
 <section id="garantia" class="mid">
@@ -171,11 +208,7 @@ src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
 <details class="card"><summary>Posso dar de presente?</summary><p>Sim. Você pode comprar para seus pais ou avós e passar o acesso para eles.</p></details>
 </section>
 
-<section id="duvida" class="mid">
-<h2>Ficou com dúvida?</h2>
-<p>Fale com a gente no WhatsApp antes de comprar.</p>
-<a class="btn wa" href="https://wa.me/5588996982463?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20comprar%20o%20Descomplica%20Celular." target="_blank" rel="noopener">Tirar dúvida antes de comprar</a>
-</section>
+
 
 <section id="presente">
 <div class="card end">
@@ -193,7 +226,13 @@ const BUY_URL="https://app.zuptos.com.br/checkout/1be7a79b5f93bb4d",PRICE="";
 // Leva as UTMs do endereço da página para o checkout
 const destino=new URL(BUY_URL);
 new URLSearchParams(location.search).forEach((valor,nome)=>destino.searchParams.set(nome,valor));
-document.querySelectorAll("[data-buy]").forEach(a=>{a.href=destino.toString();a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>{try{fbq("track","InitiateCheckout",{value:30,currency:"BRL",content_name:"Descomplica Celular"})}catch(e){}})});
+// Botões de compra: abrem o checkout na mesma tela. O "Iniciar finalização da compra" é avisado pela Zuptos, para não contar duas vezes.
+document.querySelectorAll("[data-buy]").forEach(a=>{a.href=destino.toString();a.addEventListener("click",e=>{try{fbq("trackCustom","CliqueQueroAprender")}catch(x){}if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();setTimeout(()=>{location.href=a.href},300)})});
+// Capa do vídeo
+const capa=document.getElementById("capa"),vsl=document.getElementById("vsl");
+capa.addEventListener("click",()=>{capa.hidden=true;vsl.play().catch(()=>{});vsl.focus()});
+// Texto da promoção: muda sozinho em 1º de janeiro de 2027
+if(Date.now()<Date.parse("2027-01-01T00:00:00-03:00"))document.getElementById("promo").textContent="Promoção de fim de ano: só R$ 30 até 31/12";
 if(PRICE){const p=document.getElementById("price");p.textContent=PRICE;p.hidden=false}
 window.addEventListener("load",()=>{document.querySelectorAll("#provas img").forEach(i=>{if(!i.naturalWidth)i.closest("figure").remove()});if(!document.querySelector("#provas figure"))document.getElementById("provas").hidden=true});
 </script>
