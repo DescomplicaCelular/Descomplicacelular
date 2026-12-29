@@ -182,7 +182,7 @@ src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
 <h2>Como comprar</h2>
 <div class="card passos"><ol>
 <li><b>Toque em QUERO APRENDER</b><span>Preencha seu nome, e-mail, CPF e celular.</span></li>
-<li><b>Escolha como pagar</b><span>Pix, cartão ou boleto. No boleto, a confirmação demora mais.</span></li>
+<li><b>Escolha como pagar</b><span>Pix, cartão ou PicPay.</span></li>
 <li><b>Receba o acesso no seu WhatsApp</b><span>Depois que o pagamento for confirmado, é só começar a assistir.</span></li>
 </ol></div>
 </section>
@@ -204,7 +204,7 @@ src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
 <details class="card"><summary>Serve para iPhone?</summary><p>Não. O curso é só para celular Android, como Samsung, Motorola e Xiaomi.</p></details>
 <details class="card"><summary>Como recebo o acesso?</summary><p>Depois do pagamento, o acesso é liberado no seu WhatsApp.</p></details>
 <details class="card"><summary>Preciso saber mexer no celular?</summary><p>Não. As aulas são curtas e passo a passo, e você pode assistir quantas vezes quiser.</p></details>
-<details class="card"><summary>O pagamento é seguro?</summary><p>Sim. O pagamento é feito pela plataforma Zuptos, e você tem 7 dias de garantia.</p></details>
+<details class="card"><summary>O pagamento é seguro?</summary><p>Sim. O pagamento é feito pela plataforma Cakto, e você tem 7 dias de garantia.</p></details>
 <details class="card"><summary>Posso dar de presente?</summary><p>Sim. Você pode comprar para seus pais ou avós e passar o acesso para eles.</p></details>
 </section>
 
@@ -222,11 +222,11 @@ src="https://www.facebook.com/tr?id=1198736952845234&ev=PageView&noscript=1"
 <footer><div class="w">© 2026 Descomplica Celular</div></footer>
 <div class="bar"><a class="btn" data-buy href="#">QUERO APRENDER POR R$ 30</a></div>
 <script>
-const BUY_URL="https://app.zuptos.com.br/checkout/1be7a79b5f93bb4d",PRICE="";
+const BUY_URL="https://pay.cakto.com.br/3fz7msu_1198896",PRICE="";
 // Leva as UTMs do endereço da página para o checkout
 const destino=new URL(BUY_URL);
 new URLSearchParams(location.search).forEach((valor,nome)=>destino.searchParams.set(nome,valor));
-// Botões de compra: abrem o checkout na mesma tela. O "Iniciar finalização da compra" é avisado pela Zuptos, para não contar duas vezes.
+// Botões de compra: abrem o checkout na mesma tela. O "Iniciar finalização da compra" deve ser avisado pela Cakto (pixel configurado lá), para não contar duas vezes.
 document.querySelectorAll("[data-buy]").forEach(a=>{a.href=destino.toString();a.addEventListener("click",e=>{try{fbq("trackCustom","CliqueQueroAprender")}catch(x){}if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();setTimeout(()=>{location.href=a.href},300)})});
 // Capa do vídeo
 const capa=document.getElementById("capa"),vsl=document.getElementById("vsl");
